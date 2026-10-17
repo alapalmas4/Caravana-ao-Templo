@@ -105,6 +105,10 @@ export async function atualizarCampoDaInscricao(entrada: {
   });
 
   revalidatePath(`/caravanas/${registro.caravanaId}`);
+  // O pagamento também é editado na tela de financeiro, que mostra os totais.
+  if (entrada.campo === "pagamentoStatus") {
+    revalidatePath(`/caravanas/${registro.caravanaId}/financeiro`);
+  }
 }
 
 /** Ajuste fino do financeiro: quem pagou valor diferente do padrão. */

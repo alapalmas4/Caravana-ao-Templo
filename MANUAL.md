@@ -103,7 +103,10 @@ serve para quem vai no ônibus mas não entra no templo — e dá para voltar at
 qualquer hora. Se a pessoa era acompanhante de alguém, o app desfaz o vínculo e
 avisa: escolha outro acompanhante em Preparação.
 
-- Filtros para ver **só quem tem pendência** ou **só quem tem aviso**.
+- Filtros para ver **só quem tem pendência** ou **só quem tem aviso**. O filtro
+  de organização traz todas elas (Quórum, Soc. Socorro, Moças, Rapazes,
+  Primária) e "Sem organização", com a quantidade ao lado — a organização fica
+  na lista mesmo zerada.
 - Avisos em vermelho = a pessoa pode ser barrada no templo. Resolva antes.
 - No menu de cada pessoa (três pontinhos): promover da fila, mover para a fila,
   registrar desistência. Ao registrar desistência, o app promove o primeiro da
@@ -120,7 +123,9 @@ agendam à parte, por telefone — o app lista quem está nesse caso.
 
 Botão **Financeiro** (menu "Mais ações"). Total em caixa, custo do ônibus,
 saldo e o que falta receber. Marcar "Pago" na lista já preenche o valor por
-pessoa; ajuste quem pagou diferente. Há um relatório em texto para o secretário.
+pessoa; ajuste quem pagou diferente. Em "Valores por pessoa" há um filtro por
+situação — Todos, Pendente, Pago, Isento e Benefício da Área —, com a
+quantidade de cada um ao lado. Há um relatório em texto para o secretário.
 
 ## 10. Mensagens de WhatsApp
 

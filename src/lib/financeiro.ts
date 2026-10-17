@@ -66,6 +66,40 @@ export function resumirFinanceiro(
   };
 }
 
+// ---------------------------------------------------------------------------
+// Filtro por status de pagamento (tela Financeiro)
+// ---------------------------------------------------------------------------
+
+export type FiltroDePagamento = "todos" | StatusPagamento;
+
+type ComPagamento = { pagamentoStatus: StatusPagamento };
+
+export function filtrarPorPagamento<T extends ComPagamento>(
+  linhas: T[],
+  filtro: FiltroDePagamento,
+): T[] {
+  return filtro === "todos" ? linhas : linhas.filter((l) => l.pagamentoStatus === filtro);
+}
+
+/**
+ * Quantas pessoas há em cada status — inclusive nos que estão zerados, que
+ * continuam aparecendo no filtro. Esconder a opção faz a liderança achar que o
+ * app não tem aquele status.
+ */
+export function contarPorPagamento(
+  linhas: ComPagamento[],
+): Record<FiltroDePagamento, number> {
+  const contagem: Record<FiltroDePagamento, number> = {
+    todos: linhas.length,
+    PENDENTE: 0,
+    PAGO: 0,
+    ISENTO: 0,
+    BENEFICIO_AREA: 0,
+  };
+  for (const linha of linhas) contagem[linha.pagamentoStatus]++;
+  return contagem;
+}
+
 export function formatarDinheiro(valor: number): string {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",

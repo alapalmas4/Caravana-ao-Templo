@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { montarRelatorio, resumirFinanceiro, type ItemFinanceiro } from "./financeiro";
+import {
+  contarPorPagamento,
+  filtrarPorPagamento,
+  montarRelatorio,
+  resumirFinanceiro,
+  type ItemFinanceiro,
+} from "./financeiro";
 
 const CARAVANA = { custoTotalTransporte: 1800, valorPorPessoa: 35 };
 
@@ -68,5 +74,42 @@ describe("montarRelatorio", () => {
     expect(texto).toContain("Caravana de 1º de agosto — 01/08/2026");
     expect(texto).toContain("Arrecadado dos participantes: R$");
     expect(texto).toContain("Saldo: -R$");
+  });
+});
+
+describe("filtro por situação do pagamento", () => {
+  const linhas = [
+    { nome: "Ana", pagamentoStatus: "PAGO" as const },
+    { nome: "Bia", pagamentoStatus: "PENDENTE" as const },
+    { nome: "Caio", pagamentoStatus: "PENDENTE" as const },
+    { nome: "Davi", pagamentoStatus: "ISENTO" as const },
+  ];
+
+  it("mostra todo mundo em \"todos\"", () => {
+    expect(filtrarPorPagamento(linhas, "todos")).toHaveLength(4);
+  });
+
+  it("filtra por um status, sem perder ninguém pelo caminho", () => {
+    expect(filtrarPorPagamento(linhas, "PENDENTE").map((l) => l.nome)).toEqual([
+      "Bia",
+      "Caio",
+    ]);
+    expect(filtrarPorPagamento(linhas, "PAGO").map((l) => l.nome)).toEqual(["Ana"]);
+    expect(filtrarPorPagamento(linhas, "BENEFICIO_AREA")).toEqual([]);
+  });
+
+  it("conta cada status, inclusive os zerados — a opção não some do filtro", () => {
+    expect(contarPorPagamento(linhas)).toEqual({
+      todos: 4,
+      PENDENTE: 2,
+      PAGO: 1,
+      ISENTO: 1,
+      BENEFICIO_AREA: 0,
+    });
+  });
+
+  it("a soma dos status bate com o total", () => {
+    const c = contarPorPagamento(linhas);
+    expect(c.PENDENTE + c.PAGO + c.ISENTO + c.BENEFICIO_AREA).toBe(c.todos);
   });
 });

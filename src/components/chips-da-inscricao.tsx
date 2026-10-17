@@ -52,50 +52,72 @@ export const OPCOES_ATIVIDADE: OpcaoDeChip<AtividadeNoTemplo>[] = [
  */
 export const OPCOES_ATIVIDADE_DEFINIDA = OPCOES_ATIVIDADE.filter((o) => o.valor !== null);
 
+type TomDoChip = NonNullable<OpcaoDeChip<unknown>["tom"]>;
+
+/** "Pendente" é a ausência de valor — não existe no banco, só na tela. */
+const OPCAO_PENDENTE = { valor: null, rotulo: "Pendente", tom: "atencao" } as const;
+
+/**
+ * As opções saem dos rótulos do banco, não de uma lista à mão: se o schema
+ * ganhar um valor novo, ele aparece no chip sozinho e o TypeScript cobra o tom
+ * aqui. Lista escrita à mão é lista que esquece um valor.
+ */
+function opcoesDoEnum<T extends string>(
+  rotulos: Record<T, string>,
+  tons: Record<T, TomDoChip>,
+): OpcaoDeChip<T>[] {
+  return (Object.keys(rotulos) as T[]).map((valor) => ({
+    valor,
+    rotulo: rotulos[valor],
+    tom: tons[valor],
+  }));
+}
+
+const TOM_RECOMENDACAO: Record<StatusRecomendacao, TomDoChip> = {
+  VALIDA: "positivo",
+  VENCIDA: "critico",
+  NAO_POSSUI: "critico",
+  NAO_SE_APLICA: "neutro",
+};
+
 export const OPCOES_RECOMENDACAO: OpcaoDeChip<StatusRecomendacao | null>[] = [
-  { valor: null, rotulo: "Pendente", tom: "atencao" },
-  { valor: "VALIDA", rotulo: ROTULO_STATUS_RECOMENDACAO.VALIDA, tom: "positivo" },
-  { valor: "VENCIDA", rotulo: ROTULO_STATUS_RECOMENDACAO.VENCIDA, tom: "critico" },
-  { valor: "NAO_POSSUI", rotulo: ROTULO_STATUS_RECOMENDACAO.NAO_POSSUI, tom: "critico" },
-  {
-    valor: "NAO_SE_APLICA",
-    rotulo: ROTULO_STATUS_RECOMENDACAO.NAO_SE_APLICA,
-    tom: "neutro",
-  },
+  OPCAO_PENDENTE,
+  ...opcoesDoEnum(ROTULO_STATUS_RECOMENDACAO, TOM_RECOMENDACAO),
 ];
+
+const TOM_AGENDAMENTO: Record<StatusSimples, TomDoChip> = {
+  SIM: "positivo",
+  NAO: "atencao",
+  NAO_SE_APLICA: "neutro",
+};
 
 export const OPCOES_AGENDAMENTO: OpcaoDeChip<StatusSimples | null>[] = [
-  { valor: null, rotulo: "Pendente", tom: "atencao" },
-  { valor: "SIM", rotulo: ROTULO_STATUS_SIMPLES.SIM, tom: "positivo" },
-  { valor: "NAO", rotulo: ROTULO_STATUS_SIMPLES.NAO, tom: "atencao" },
-  { valor: "NAO_SE_APLICA", rotulo: ROTULO_STATUS_SIMPLES.NAO_SE_APLICA, tom: "neutro" },
+  OPCAO_PENDENTE,
+  ...opcoesDoEnum(ROTULO_STATUS_SIMPLES, TOM_AGENDAMENTO),
 ];
+
+const TOM_NOMES: Record<NomesDeFamilia, TomDoChip> = {
+  PROPRIOS_PRONTOS: "positivo",
+  USARA_NOMES_DO_TEMPLO: "neutro",
+  PRECISA_DE_AJUDA: "atencao",
+};
 
 export const OPCOES_NOMES: OpcaoDeChip<NomesDeFamilia | null>[] = [
-  { valor: null, rotulo: "Pendente", tom: "atencao" },
-  {
-    valor: "PROPRIOS_PRONTOS",
-    rotulo: ROTULO_NOMES_FAMILIA.PROPRIOS_PRONTOS,
-    tom: "positivo",
-  },
-  {
-    valor: "USARA_NOMES_DO_TEMPLO",
-    rotulo: ROTULO_NOMES_FAMILIA.USARA_NOMES_DO_TEMPLO,
-    tom: "neutro",
-  },
-  {
-    valor: "PRECISA_DE_AJUDA",
-    rotulo: ROTULO_NOMES_FAMILIA.PRECISA_DE_AJUDA,
-    tom: "atencao",
-  },
+  OPCAO_PENDENTE,
+  ...opcoesDoEnum(ROTULO_NOMES_FAMILIA, TOM_NOMES),
 ];
 
-export const OPCOES_PAGAMENTO: OpcaoDeChip<StatusPagamento>[] = [
-  { valor: "PENDENTE", rotulo: ROTULO_PAGAMENTO.PENDENTE, tom: "atencao" },
-  { valor: "PAGO", rotulo: ROTULO_PAGAMENTO.PAGO, tom: "positivo" },
-  { valor: "ISENTO", rotulo: ROTULO_PAGAMENTO.ISENTO, tom: "neutro" },
-  { valor: "BENEFICIO_AREA", rotulo: ROTULO_PAGAMENTO.BENEFICIO_AREA, tom: "neutro" },
-];
+const TOM_PAGAMENTO: Record<StatusPagamento, TomDoChip> = {
+  PENDENTE: "atencao",
+  PAGO: "positivo",
+  ISENTO: "neutro",
+  BENEFICIO_AREA: "neutro",
+};
+
+export const OPCOES_PAGAMENTO: OpcaoDeChip<StatusPagamento>[] = opcoesDoEnum(
+  ROTULO_PAGAMENTO,
+  TOM_PAGAMENTO,
+);
 
 // --- Chips individuais --------------------------------------------------------
 
@@ -177,14 +199,21 @@ export function ChipNomes({ inscrito }: Props) {
   );
 }
 
-export function ChipPagamento({ inscrito }: Props) {
+/** Recebe id e status soltos: a tela de financeiro não tem a inscrição inteira. */
+export function ChipPagamento({
+  inscricaoId,
+  status,
+}: {
+  inscricaoId: string;
+  status: StatusPagamento;
+}) {
   return (
     <ChipDeStatus
-      key={inscrito.pagamentoStatus}
+      key={status}
       rotuloDoCampo="Pagamento"
-      valor={inscrito.pagamentoStatus}
+      valor={status}
       opcoes={OPCOES_PAGAMENTO}
-      aoMudar={salvarCampo(inscrito.id, "pagamentoStatus")}
+      aoMudar={salvarCampo(inscricaoId, "pagamentoStatus")}
     />
   );
 }
@@ -206,7 +235,7 @@ export function ChipsDaInscricao({ inscrito }: Props) {
           <ChipNomes inscrito={inscrito} />
         </>
       )}
-      <ChipPagamento inscrito={inscrito} />
+      <ChipPagamento inscricaoId={inscrito.id} status={inscrito.pagamentoStatus} />
     </div>
   );
 }

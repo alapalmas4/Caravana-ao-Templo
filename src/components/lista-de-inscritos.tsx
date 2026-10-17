@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { AlertTriangle, Search, TriangleAlert } from "lucide-react";
 import { AcoesDaInscricao } from "@/components/acoes-da-inscricao";
 import { ChipsDaInscricao } from "@/components/chips-da-inscricao";
@@ -10,7 +10,12 @@ import { Label } from "@/components/ui/label";
 import { ROTULO_ORGANIZACAO_CURTO, type Aviso } from "@/lib/dominio";
 import { normalizarNome } from "@/lib/normalizar";
 import { cn } from "@/lib/utils";
-import type { Organizacao } from "@/generated/prisma/enums";
+import {
+  contarPorOrganizacao,
+  correspondeAOrganizacao,
+  ORGANIZACOES,
+  type FiltroDeOrganizacao,
+} from "@/lib/organizacao";
 
 // O tipo mora em inscrito-serializado.ts; re-exportado para quem já importava
 // daqui.
@@ -78,8 +83,14 @@ export function ListaDeInscritos({
   vazio: string;
 }) {
   const [busca, setBusca] = useState("");
-  const [organizacao, setOrganizacao] = useState<Organizacao | "todas">("todas");
+  const [organizacao, setOrganizacao] = useState<FiltroDeOrganizacao>("todas");
   const [filtro, setFiltro] = useState<Filtro>("todos");
+  // A página mostra esta lista duas vezes (confirmados e fila de espera): com
+  // id fixo, o rótulo da segunda apontaria para o campo da primeira.
+  const id = useId();
+  const idBusca = `busca-${id}`;
+  const idOrganizacao = `organizacao-${id}`;
+  const idSituacao = `situacao-${id}`;
 
   const visiveis = useMemo(() => {
     const buscaNormalizada = normalizarNome(busca);
@@ -92,7 +103,7 @@ export function ListaDeInscritos({
         return false;
       }
 
-      if (organizacao !== "todas" && inscrito.membro.organizacao !== organizacao) {
+      if (!correspondeAOrganizacao(inscrito.membro.organizacao, organizacao)) {
         return false;
       }
 
@@ -115,11 +126,10 @@ export function ListaDeInscritos({
     });
   }, [inscritos, busca, organizacao, filtro]);
 
-  const organizacoesPresentes = useMemo(() => {
-    const presentes = new Set<Organizacao>();
-    for (const i of inscritos) if (i.membro.organizacao) presentes.add(i.membro.organizacao);
-    return [...presentes];
-  }, [inscritos]);
+  const contagemPorOrganizacao = useMemo(
+    () => contarPorOrganizacao(inscritos.map((i) => i.membro.organizacao)),
+    [inscritos],
+  );
 
   return (
     <section className="space-y-4">
@@ -143,7 +153,7 @@ export function ListaDeInscritos({
             aria-hidden="true"
           />
           <Input
-            id="busca-inscritos"
+            id={idBusca}
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por nome"
@@ -153,33 +163,38 @@ export function ListaDeInscritos({
         </div>
 
         <div>
-          <Label htmlFor="filtro-organizacao" className="sr-only">
+          <Label htmlFor={idOrganizacao} className="sr-only">
             Filtrar por organização
           </Label>
           <select
-            id="filtro-organizacao"
+            id={idOrganizacao}
             value={organizacao}
-            onChange={(e) => setOrganizacao(e.target.value as Organizacao | "todas")}
-            className="border-input bg-background h-11 w-full rounded-md border px-3 text-sm"
+            onChange={(e) => setOrganizacao(e.target.value as FiltroDeOrganizacao)}
+            className="border-input bg-background h-11 w-full rounded-md border px-3 text-base md:text-sm"
           >
-            <option value="todas">Todas as organizações</option>
-            {organizacoesPresentes.map((o) => (
+            <option value="todas">
+              Todas as organizações ({contagemPorOrganizacao.todas})
+            </option>
+            {ORGANIZACOES.map((o) => (
               <option key={o} value={o}>
-                {ROTULO_ORGANIZACAO_CURTO[o]}
+                {ROTULO_ORGANIZACAO_CURTO[o]} ({contagemPorOrganizacao[o]})
               </option>
             ))}
+            <option value="sem">
+              Sem organização ({contagemPorOrganizacao.sem})
+            </option>
           </select>
         </div>
 
         <div>
-          <Label htmlFor="filtro-pendencias" className="sr-only">
+          <Label htmlFor={idSituacao} className="sr-only">
             Filtrar por situação
           </Label>
           <select
-            id="filtro-pendencias"
+            id={idSituacao}
             value={filtro}
             onChange={(e) => setFiltro(e.target.value as Filtro)}
-            className="border-input bg-background h-11 w-full rounded-md border px-3 text-sm"
+            className="border-input bg-background h-11 w-full rounded-md border px-3 text-base md:text-sm"
           >
             <option value="todos">Mostrar todos</option>
             <option value="pendencias">Só quem tem pendência</option>

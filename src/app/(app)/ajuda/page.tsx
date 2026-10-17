@@ -200,7 +200,10 @@ export default function PaginaDeAjuda() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             Use os filtros para ver <strong>só quem tem pendência</strong> ou
-            <strong> só quem tem aviso</strong>.
+            <strong> só quem tem aviso</strong>. O filtro de organização traz
+            todas elas — Quórum, Soc. Socorro, Moças, Rapazes e Primária —,
+            além de &quot;Sem organização&quot;, com a quantidade de inscritos
+            ao lado. A organização continua na lista mesmo quando está zerada.
           </li>
           <li>
             Avisos em vermelho significam que a pessoa pode ser barrada no
@@ -235,8 +238,11 @@ export default function PaginaDeAjuda() {
           Botão <strong>Financeiro</strong> (no menu &quot;Mais ações&quot;).
           Mostra total em caixa, custo do ônibus, saldo e o que falta receber.
           Marcar &quot;Pago&quot; na lista já preenche o valor por pessoa; ajuste
-          aqui quem pagou diferente. Há um relatório em texto para copiar e
-          entregar ao secretário.
+          aqui quem pagou diferente. Em &quot;Valores por pessoa&quot; há um
+          filtro por situação — Todos, Pendente, Pago, Isento e Benefício da
+          Área —, com a quantidade de cada um ao lado: é o jeito rápido de ver
+          só quem ainda falta pagar. Há também um relatório em texto para
+          copiar e entregar ao secretário.
         </p>
       </Secao>
 
