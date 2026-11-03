@@ -149,15 +149,24 @@ lista de inscritos.
 
 ## Publicar na Vercel
 
+**As tabelas são criadas sozinhas a cada deploy:** o `npm run build` roda
+`prisma migrate deploy` antes de montar o site, no banco a que a Vercel estiver
+ligada. Quando não há migração nova, esse passo não faz nada.
+
 1. Suba o projeto para um repositório no GitHub.
 2. Na Vercel, **Add New → Project** e escolha esse repositório.
-3. Em **Environment Variables**, copie `DATABASE_URL` e `DIRECT_URL` do seu
-   `.env`.
-4. Publique. Depois, aplique as migrações apontando para o banco de produção:
+3. Ligue um banco **de um jeito só** (misturar os dois deixa duas
+   `DATABASE_URL` brigando):
+   - **Pela Vercel (mais simples):** no projeto, **Storage → Create Database →
+     Neon**, região São Paulo, ligado a todos os ambientes. A Vercel cria as
+     variáveis sozinha.
+   - **Pelo Neon:** crie o projeto em [neon.com](https://neon.com) e, em
+     **Settings → Environment Variables** da Vercel, adicione a `DATABASE_URL`
+     (a string com `-pooler`). A `DIRECT_URL` é opcional.
+4. Publique (ou **Redeploy**, se o primeiro deploy saiu antes do banco).
 
-```bash
-npm run db:aplicar
-```
+Atenção: `npm run build` no seu computador também aplica as migrações no banco
+do seu `.env`.
 
 O endereço que a Vercel gerar é público e sem senha. Combine com o bispado quem
 recebe o link e passe-o pessoalmente — ver a seção "Acesso" no início.
@@ -169,7 +178,7 @@ recebe o link e passe-o pessoalmente — ver a seção "Acesso" no início.
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Roda no seu computador, em <http://localhost:3000>. |
-| `npm run build` | Monta a versão de produção. |
+| `npm run build` | Aplica as migrações e monta a versão de produção. |
 | `npm run teste` | Roda os testes das regras de negócio. |
 | `npm run verificar` | Confere os tipos, sem gerar nada. |
 | `npm run db:aplicar` | Cria/atualiza as tabelas do banco. |
