@@ -75,6 +75,8 @@ type NaPrincipal = {
   pagamento: StatusPagamento;
   embarcou?: boolean;
   fila?: boolean;
+  /** Aparece no lembrete "marcar entrevista com o bispo" das mensagens. */
+  entrevista?: boolean;
 };
 
 // Cada linha mostra algo do app. O comentário diz o quê.
@@ -109,13 +111,13 @@ const PESSOAS: Array<[Pessoa, NaPrincipal | null]> = [
     { atividade: "BATISTERIO", rec: "VALIDA", agendamento: "SIM", nomes: "PRECISA_DE_AJUDA", pagamento: "PENDENTE" }],
   // Sem recomendação e marcado para o batistério: "sem-recomendacao".
   [{ nome: "Fernanda Oliveira Rocha", org: "SOCIEDADE_SOCORRO", sexo: "FEMININO", idade: 35, rec: "NENHUMA" },
-    { atividade: "BATISTERIO", rec: null, agendamento: null, nomes: null, pagamento: "PENDENTE" }],
+    { atividade: "BATISTERIO", rec: null, agendamento: null, nomes: null, pagamento: "PENDENTE", entrevista: true }],
   // Uso limitado marcado para investidura: "recomendacao-incompativel".
   [{ nome: "Pedro Henrique Santos", org: "RAPAZES", sexo: "MASCULINO", idade: 17, rec: "USO_LIMITADO", validade: "longa" },
     { atividade: "INVESTIDURA", rec: "VALIDA", agendamento: "SIM", nomes: "USARA_NOMES_DO_TEMPLO", pagamento: "PAGO", embarcou: true }],
   // Recomendação vence antes da caravana: "recomendacao-vencida".
   [{ nome: "Cláudia Regina Matos", org: "SOCIEDADE_SOCORRO", sexo: "FEMININO", idade: 52, rec: "MEMBRO_INVESTIDO", validade: "vencida", investido: true },
-    { atividade: "INVESTIDURA", rec: null, agendamento: "SIM", nomes: "PROPRIOS_PRONTOS", pagamento: "PAGO" }],
+    { atividade: "INVESTIDURA", rec: null, agendamento: "SIM", nomes: "PROPRIOS_PRONTOS", pagamento: "PAGO", entrevista: true }],
   // Vence logo depois da caravana: "recomendacao-vencendo".
   [{ nome: "Roberto Carlos Matos", org: "QUORUM_ELDERES", sexo: "MASCULINO", idade: 55, rec: "MEMBRO_INVESTIDO", validade: "vencendo", investido: true },
     { atividade: "INICIATORIA", rec: "VALIDA", agendamento: "SIM", nomes: "PROPRIOS_PRONTOS", pagamento: "PAGO", embarcou: true }],
@@ -217,13 +219,15 @@ export function gerarDemonstracao(hoje: Date): CargaDaDemonstracao {
       caravanaId: ID_CARAVANA_PRINCIPAL,
       membroId: idMembro(i),
       situacao: na.fila ? "FILA_ESPERA" : "CONFIRMADA",
-      ordem: ++ordem,
+      // Como no resto do app (src/lib/fila.ts): na fila, a ordem é 0.
+      ordem: na.fila ? 0 : ++ordem,
       posicaoFila: na.fila ? ++posicaoFila : null,
       participacao: jardins ? "ACOMPANHANTE_JARDINS" : "ORDENANCA",
       ordenanca: na.atividade === "JARDINS" ? null : na.atividade,
       recomendacaoStatus: jardins ? null : (na.rec ?? null),
       agendamentoStatus: jardins ? null : (na.agendamento ?? null),
       nomesDeFamilia: jardins ? null : (na.nomes ?? null),
+      precisaAjudaEntrevista: na.entrevista ?? false,
       pagamentoStatus: na.pagamento,
       valorPago: pago ? VALOR_POR_PESSOA : null,
       valorBeneficioArea: na.pagamento === "BENEFICIO_AREA" ? VALOR_POR_PESSOA : null,

@@ -27,16 +27,16 @@ describe("chave do modo demonstração", () => {
   });
 
   it("marca o dia com a versão da carga", () => {
-    expect(marcaDoDia(new Date("2026-12-04T15:00:00Z"))).toBe("1|2026-12-04");
-    expect(marcaDoDia(new Date("2026-12-04T23:59:59Z"))).toBe("1|2026-12-04");
+    expect(marcaDoDia(new Date("2026-12-04T15:00:00Z"))).toBe("2|2026-12-04");
+    expect(marcaDoDia(new Date("2026-12-04T23:59:59Z"))).toBe("2|2026-12-04");
   });
 
   it("não vira o dia no meio de uma apresentação à noite — só às 3h de Brasília", () => {
     // 21h30 em Brasília (00h30 UTC do dia seguinte): ainda é o dia 4.
-    expect(marcaDoDia(new Date("2026-12-05T00:30:00Z"))).toBe("1|2026-12-04");
-    expect(marcaDoDia(new Date("2026-12-05T05:59:00Z"))).toBe("1|2026-12-04");
+    expect(marcaDoDia(new Date("2026-12-05T00:30:00Z"))).toBe("2|2026-12-04");
+    expect(marcaDoDia(new Date("2026-12-05T05:59:00Z"))).toBe("2|2026-12-04");
     // 3h30 em Brasília: dia novo.
-    expect(marcaDoDia(new Date("2026-12-05T06:30:00Z"))).toBe("1|2026-12-05");
+    expect(marcaDoDia(new Date("2026-12-05T06:30:00Z"))).toBe("2|2026-12-05");
     expect(diaDaDemonstracao(new Date("2026-12-05T00:30:00Z")).toISOString().slice(0, 10)).toBe(
       "2026-12-04",
     );

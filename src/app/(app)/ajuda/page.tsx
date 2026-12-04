@@ -313,8 +313,8 @@ export default function PaginaDeAjuda() {
           &quot;Ala Exemplo&quot; inventada, onde dá para mexer em tudo sem medo.
           Ele mostra a faixa <strong>🎭 Demonstração</strong> no topo, se refaz
           sozinho todo dia e tem o botão <strong>Recomeçar dados</strong>. Nenhum
-          dado da sua ala aparece lá. Mande esse endereço — nunca o do site da
-          ala.
+          dado da sua ala aparece lá — e quem visita não deve digitar nomes nem
+          telefones reais. Mande esse endereço, nunca o do site da ala.
         </p>
       </Secao>
 

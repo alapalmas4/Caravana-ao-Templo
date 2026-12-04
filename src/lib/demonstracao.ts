@@ -30,7 +30,7 @@ export function exigirDemonstracao(ambiente: Ambiente = process.env): void {
  * Sobe quando a carga fictícia muda de forma: a marca guardada deixa de bater
  * e o site recria os dados no formato novo.
  */
-export const VERSAO_DA_CARGA = 1;
+export const VERSAO_DA_CARGA = 2;
 
 /**
  * O "dia" da demonstração vira às 3h de Brasília (6h UTC), não à meia-noite

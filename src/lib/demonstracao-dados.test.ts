@@ -55,6 +55,19 @@ for (const hojeISO of ["2026-12-04T15:00:00Z", "2027-06-15T03:00:00Z"]) {
       for (const t of telefones) expect(t).toMatch(/^\(00\) 9\d{4}-\d{4}$/);
     });
 
+    it("segue a regra do app para a fila: ordem 0, posição 1, 2, 3", () => {
+      const fila = daPrincipal.filter((i) => i.situacao === "FILA_ESPERA");
+      for (const i of fila) expect(i.ordem).toBe(0);
+      expect(fila.map((i) => i.posicaoFila)).toEqual(fila.map((_, n) => n + 1));
+      const confirmados = daPrincipal.filter((i) => i.situacao === "CONFIRMADA");
+      expect(confirmados.map((i) => i.ordem)).toEqual(confirmados.map((_, n) => n + 1));
+    });
+
+    it("tem alguém para o lembrete de entrevista na tela de mensagens", () => {
+      const confirmados = daPrincipal.filter((i) => i.situacao === "CONFIRMADA");
+      expect(confirmados.some((i) => i.precisaAjudaEntrevista)).toBe(true);
+    });
+
     it("lota o ônibus e deixa gente na fila", () => {
       const confirmados = daPrincipal.filter((i) => i.situacao === "CONFIRMADA");
       expect(confirmados).toHaveLength(principal.capacidadeAssentos);
