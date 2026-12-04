@@ -173,6 +173,26 @@ recebe o link e passe-o pessoalmente — ver a seção "Acesso" no início.
 
 ---
 
+## Site de demonstração
+
+Para mostrar o app a outras unidades sem expor nenhuma ala, publique um
+**terceiro projeto** na Vercel a partir deste mesmo repositório:
+
+1. **Add New → Project**, escolha este repositório e dê um nome como
+   `caravana-demonstracao`.
+2. **Storage → Create Database → Neon** (região São Paulo), ligado a todos os
+   ambientes. Use um banco **só para a demonstração** — ele é apagado e
+   refeito todo dia.
+3. Em **Settings → Environment Variables**, adicione `MODO_DEMONSTRACAO` = `1`.
+4. **Deployments → Redeploy**.
+
+Com a variável, o site abre numa "Ala Exemplo" fictícia, mostra a faixa
+"🎭 Demonstração" com o botão **Recomeçar dados**, refaz os dados a cada dia e
+abre o WhatsApp sem número. **Nunca** ponha `MODO_DEMONSTRACAO=1` no site de uma
+ala: o "Recomeçar dados" apaga o banco inteiro.
+
+---
+
 ## Comandos
 
 | Comando | O que faz |

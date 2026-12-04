@@ -3,16 +3,20 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { RegistrarServiceWorker } from "@/components/registrar-service-worker";
 import { VerificadorDeVersao } from "@/components/verificador-de-versao";
+import { emDemonstracao } from "@/lib/demonstracao";
 import { lerPreferencias, scriptAntiPiscada } from "@/lib/preferencias-servidor";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+// No site de demonstração, a aba também avisa — inclusive numa tela projetada.
+const sufixo = emDemonstracao() ? "Demonstração" : "Caravana ao Templo";
+
 export const metadata: Metadata = {
   title: {
-    default: "Caravana ao Templo",
-    template: "%s · Caravana ao Templo",
+    default: emDemonstracao() ? "Demonstração — Caravana ao Templo" : "Caravana ao Templo",
+    template: `%s · ${sufixo}`,
   },
   description:
     "Organização das caravanas da ala ao templo: inscrições, pendências, fila de espera e embarque.",

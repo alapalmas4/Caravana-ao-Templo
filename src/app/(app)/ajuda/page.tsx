@@ -306,6 +306,18 @@ export default function PaginaDeAjuda() {
         </p>
       </Secao>
 
+      <Secao titulo="Mostrar o app a outras unidades">
+        <p>
+          Para apresentar o app a quem ainda não usa, existe um{" "}
+          <strong>site de demonstração</strong>: um endereço à parte, com uma
+          &quot;Ala Exemplo&quot; inventada, onde dá para mexer em tudo sem medo.
+          Ele mostra a faixa <strong>🎭 Demonstração</strong> no topo, se refaz
+          sozinho todo dia e tem o botão <strong>Recomeçar dados</strong>. Nenhum
+          dado da sua ala aparece lá. Mande esse endereço — nunca o do site da
+          ala.
+        </p>
+      </Secao>
+
       <Secao titulo="Privacidade">
         <p>
           Os dados ficam no banco da ala. O app não guarda motivo de dignidade

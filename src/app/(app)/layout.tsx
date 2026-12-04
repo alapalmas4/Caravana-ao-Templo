@@ -5,6 +5,8 @@ import { lerPreferencias } from "@/lib/preferencias-servidor";
 import { ControlesDeExibicao } from "@/components/controles-de-exibicao";
 import { QuemEstaUsando } from "@/components/quem-esta-usando";
 import { TemploIcone } from "@/components/templo-icone";
+import { FaixaDeDemonstracao } from "@/components/faixa-de-demonstracao";
+import { emDemonstracao } from "@/lib/demonstracao";
 
 const ITENS_DE_NAVEGACAO = [
   { href: "/", rotulo: "Caravanas", Icone: Bus },
@@ -17,10 +19,15 @@ export default async function LayoutDoApp({
 }: {
   children: React.ReactNode;
 }) {
+  // A faixa só aparece no site de demonstração. Os dados fictícios são
+  // refeitos antes, no src/proxy.ts.
+  const demonstracao = emDemonstracao();
+
   const [preferencias, autor] = await Promise.all([lerPreferencias(), lerAutor()]);
 
   return (
     <div className="flex min-h-full flex-col">
+      {demonstracao ? <FaixaDeDemonstracao /> : null}
       <header className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-2">
           <Link

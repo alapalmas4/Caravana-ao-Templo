@@ -167,6 +167,14 @@ tempo.
 
 ---
 
+## Mostrar o app a outras unidades
+
+Para apresentar o app a quem ainda não usa, existe um **site de demonstração**:
+um endereço à parte, com uma "Ala Exemplo" inventada, onde dá para mexer em
+tudo sem medo. Ele mostra a faixa **🎭 Demonstração** no topo, se refaz sozinho
+todo dia e tem o botão **Recomeçar dados**. Nenhum dado da sua ala aparece lá.
+Mande esse endereço — nunca o do site da ala.
+
 ## Privacidade
 
 Os dados ficam no banco da ala. O app não guarda motivo de dignidade nem

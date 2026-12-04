@@ -88,4 +88,14 @@ describe("linkDoWhatsApp", () => {
   it("devolve nulo quando não há telefone — a tela mostra 'copiar' no lugar", () => {
     expect(linkDoWhatsApp(null, "oi")).toBeNull();
   });
+
+  it("na demonstração, abre sem número: quem escolhe o contato é a pessoa", () => {
+    // Nenhum número inventado pode virar conversa com alguém de verdade.
+    expect(linkDoWhatsApp("(00) 91001-0000", "Olá", { semNumero: true })).toBe(
+      "https://wa.me/?text=Ol%C3%A1",
+    );
+    expect(linkDoWhatsApp(null, "Olá", { semNumero: true })).toBe(
+      "https://wa.me/?text=Ol%C3%A1",
+    );
+  });
 });

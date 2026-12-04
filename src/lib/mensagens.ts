@@ -86,10 +86,17 @@ export function paraNumeroDoWhatsApp(telefone: string | null): string | null {
   return digitos;
 }
 
+/**
+ * `semNumero` é para o site de demonstração: o WhatsApp abre com o texto e a
+ * pessoa escolhe o contato. Um telefone inventado nunca vira conversa com
+ * alguém de verdade.
+ */
 export function linkDoWhatsApp(
   telefone: string | null,
   mensagem: string,
+  opcoes: { semNumero?: boolean } = {},
 ): string | null {
+  if (opcoes.semNumero) return `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
   const numero = paraNumeroDoWhatsApp(telefone);
   if (!numero) return null;
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;

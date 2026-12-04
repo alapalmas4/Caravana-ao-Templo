@@ -15,6 +15,7 @@ import {
   type PessoaComMensagem,
 } from "@/components/mensagens-por-pendencia";
 import { Button } from "@/components/ui/button";
+import { emDemonstracao } from "@/lib/demonstracao";
 
 export const metadata: Metadata = { title: "Mensagens" };
 
@@ -102,7 +103,9 @@ export default async function PaginaDeMensagens({
           inscricaoId: i.id,
           nome: i.membro.nomeCompleto,
           mensagem,
-          link: linkDoWhatsApp(i.membro.telefone, mensagem),
+          link: linkDoWhatsApp(i.membro.telefone, mensagem, {
+            semNumero: emDemonstracao(),
+          }),
         };
       });
 
